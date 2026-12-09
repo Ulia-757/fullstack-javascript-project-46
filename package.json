@@ -1,0 +1,29 @@
+{
+  "name": "@hexlet/code",
+  "version": "1.0.0",
+  "description": "Difference generator",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "gendiff": "bin/gendiff.js"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ulia-757/fullstack-javascript-project-46.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Ulia-757/fullstack-javascript-project-46/issues"
+  },
+  "homepage": "https://github.com/Ulia-757/fullstack-javascript-project-46#readme",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "vitest": "^5.1.2"
+  }
+}
