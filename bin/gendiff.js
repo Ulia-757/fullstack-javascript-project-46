@@ -37,5 +37,5 @@ if (!filepath1 || !filepath2) {
     process.exit(1);
 }
 
-const result = genDiff(filepath1, filepath2);
-console.log(result);
+const diff = genDiff(filepath1, filepath2);
+console.log(diff);
