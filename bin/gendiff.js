@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { parseArgs } from 'node:util';
-
+import genDiff from '../src/index.js';
 
 const { values, positionals } = parseArgs({
     args: process.argv.slice(2),
@@ -11,7 +11,7 @@ const { values, positionals } = parseArgs({
         format: { type: 'string', short: 'f' },
     },
     allowPositionals: true,
-},);
+});
 
 if (values.help) {
     console.log(`Usage: gendiff [options] <filepath1> <filepath2>
@@ -22,8 +22,20 @@ Options:
   -V, --version        output the version number
   -f, --format <type>  output format
   -h, --help           display help for command`);
+    process.exit(0);
 }
 
 if (values.version) {
     console.log('1.0.0');
+    process.exit(0);
 }
+
+const [filepath1, filepath2] = positionals;
+
+if (!filepath1 || !filepath2) {
+    console.error('Please provide two file paths: gendiff <filepath1> <filepath2>');
+    process.exit(1);
+}
+
+const result = genDiff(filepath1, filepath2);
+console.log(result);
