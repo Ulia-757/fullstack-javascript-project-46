@@ -3,21 +3,24 @@
 import { parseArgs } from 'node:util';
 
 
-const { values } = parseArgs({
+const { values, positionals } = parseArgs({
     args: process.argv.slice(2),
     options: {
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'V' },
+        format: { type: 'string', short: 'f' },
     },
-});
+    allowPositionals: true,
+},);
 
 if (values.help) {
-    console.log(`Usage: gendiff [options]
+    console.log(`Usage: gendiff [options] <filepath1> <filepath2>
 
 Compares two configuration files and shows a difference.
 
 Options:
   -V, --version        output the version number
+  -f, --format <type>  output format
   -h, --help           display help for command`);
 }
 
