@@ -2,6 +2,8 @@
 
 [![hexlet-check](https://github.com/Ulia-757/fullstack-javascript-project-46/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/Ulia-757/fullstack-javascript-project-46/actions)
 
+([![Node CI](https://github.com/Ulia-757/fullstack-javascript-project-46/actions/workflows/nodejs.yml/badge.svg)](https://github.com/Ulia-757/fullstack-javascript-project-46/actions/workflows/nodejs.yml))
+
 Узнаете, как создавать cli приложения, парсить и форматировать данные в json, yaml. Научитесь проектировать архитектуру приложений. А также писать unit-тесты.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/fullstack-javascript
