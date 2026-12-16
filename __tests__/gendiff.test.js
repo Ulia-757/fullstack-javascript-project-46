@@ -46,3 +46,23 @@ test('plain nested yaml', () => {
 
   expect(actual).toEqual(readFixture('expected_plain.txt'));
 });
+
+test('json nested json', () => {
+  const actual = genDiff(
+    getFixturePath('file1.json'),
+    getFixturePath('file2.json'),
+    'json',
+  ).trim();
+
+  expect(actual).toEqual(readFixture('expected_json.txt'));
+});
+
+test('json nested yaml', () => {
+  const actual = genDiff(
+    getFixturePath('file1.yaml'),
+    getFixturePath('file2.yaml'),
+    'json',
+  ).trim();
+
+  expect(actual).toEqual(readFixture('expected_json.txt'));
+});
