@@ -26,3 +26,23 @@ test('stylish nested yaml', () => {
 
   expect(actual).toEqual(readFixture('expected_stylish.txt'));
 });
+
+test('plain nested json', () => {
+  const actual = genDiff(
+    getFixturePath('file1.json'),
+    getFixturePath('file2.json'),
+    'plain',
+  ).trim();
+
+  expect(actual).toEqual(readFixture('expected_plain.txt'));
+});
+
+test('plain nested yaml', () => {
+  const actual = genDiff(
+    getFixturePath('file1.yaml'),
+    getFixturePath('file2.yaml'),
+    'plain',
+  ).trim();
+
+  expect(actual).toEqual(readFixture('expected_plain.txt'));
+});

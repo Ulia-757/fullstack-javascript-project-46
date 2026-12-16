@@ -49,3 +49,6 @@ cd fullstack-javascript-project-46
 
 ## Демонстрация рекурсивного сравнения
 [Перейти по ссылке](https://asciinema.org/a/FBcRjBhJOrFKmYbG)
+
+## Форматер plain
+[Перейти по ссылке](https://asciinema.org/a/NiuFi8mvl8BBW4jQ)
