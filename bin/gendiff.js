@@ -8,7 +8,7 @@ const { values, positionals } = parseArgs({
     options: {
         help: { type: 'boolean', short: 'h' },
         version: { type: 'boolean', short: 'V' },
-        format: { type: 'string', short: 'f' },
+        format: { type: 'string', short: 'f', default: 'stylish' },
     },
     allowPositionals: true,
 });
@@ -37,5 +37,5 @@ if (!filepath1 || !filepath2) {
     process.exit(1);
 }
 
-const diff = genDiff(filepath1, filepath2);
+const diff = genDiff(filepath1, filepath2, values.format);
 console.log(diff);

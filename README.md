@@ -46,3 +46,6 @@ cd fullstack-javascript-project-46
 ## Демонстрация сравнения плоских файлов (YAML)
 
 [Перейти по ссылке](https://asciinema.org/a/hv99a1gd2Yf2WB8b)
+
+## Демонстрация рекурсивного сравнения
+[Перейти по ссылке](https://asciinema.org/a/FBcRjBhJOrFKmYbG)
