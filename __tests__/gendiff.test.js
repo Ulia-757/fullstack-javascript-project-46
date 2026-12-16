@@ -7,17 +7,22 @@ const getFixturePath = (filename) => (
   path.join(import.meta.dirname, '..', '__fixtures__', filename)
 );
 
-test('compares flat json files', () => {
-  const filepath1 = getFixturePath('file1.json');
-  const filepath2 = getFixturePath('file2.json');
+const readFixture = (filename) => readFileSync(getFixturePath(filename), 'utf-8').trim();
 
-  const expected = readFileSync(
-    getFixturePath('expected.txt'),
-    'utf-8',
+test('compares flat json files', () => {
+  const actual = genDiff(
+    getFixturePath('file1.json'),
+    getFixturePath('file2.json'),
   ).trim();
 
-  const actual = genDiff(filepath1, filepath2).trim();
-
-  expect(actual).toEqual(expected);
+  expect(actual).toEqual(readFixture('expected.txt'));
 });
 
+test('compares flat yaml files', () => {
+  const actual = genDiff(
+    getFixturePath('file1.yaml'),
+    getFixturePath('file2.yaml'),
+  ).trim();
+
+  expect(actual).toEqual(readFixture('expected.txt'));
+});

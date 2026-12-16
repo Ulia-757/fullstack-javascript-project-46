@@ -1,5 +1,15 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import _ from 'lodash';
-import parseFile from './parsers.js';
+import parse from './parsers.js';
+
+const getData = (filepath) => {
+    const absolutePath = path.resolve(process.cwd(), filepath);
+    const content = fs.readFileSync(absolutePath, 'utf-8');
+    const dataFormat = path.extname(absolutePath).slice(1);
+
+    return parse(content, dataFormat);
+};
 
 const buildLine = (sign, key, value) => {
     if (sign === ' ') {
@@ -10,8 +20,8 @@ const buildLine = (sign, key, value) => {
 };
 
 const genDiff = (filepath1, filepath2) => {
-    const data1 = parseFile(filepath1);
-    const data2 = parseFile(filepath2);
+    const data1 = getData(filepath1);
+    const data2 = getData(filepath2);
 
     const keys = _.sortBy(_.union(Object.keys(data1), Object.keys(data2)));
 
