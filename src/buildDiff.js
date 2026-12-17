@@ -1,9 +1,5 @@
 import _ from 'lodash';
 
-const isObject = (value) => (
-    typeof value === 'object' && value !== null && !Array.isArray(value)
-);
-
 const buildDiff = (data1, data2) => {
     const keys = _.sortBy(_.union(Object.keys(data1), Object.keys(data2)));
 
@@ -19,7 +15,7 @@ const buildDiff = (data1, data2) => {
             return { key, type: 'added', value: data2[key] };
         }
 
-        if (isObject(data1[key]) && isObject(data2[key])) {
+        if (_.isPlainObject(data1[key]) && _.isPlainObject(data2[key])) {
             return {
                 key,
                 type: 'nested',
@@ -27,7 +23,7 @@ const buildDiff = (data1, data2) => {
             };
         }
 
-        if (data1[key] === data2[key]) {
+        if (_.isEqual(data1[key], data2[key])) {
             return { key, type: 'unchanged', value: data1[key] };
         }
 

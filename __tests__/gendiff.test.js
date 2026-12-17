@@ -7,62 +7,22 @@ const getFixturePath = (filename) => (
   path.join(import.meta.dirname, '..', '__fixtures__', filename)
 );
 
-const readFixture = (filename) => readFileSync(getFixturePath(filename), 'utf-8').trim();
+const readFixture = (filename) => readFileSync(getFixturePath(filename), 'utf-8');
 
-test('stylish nested json', () => {
-  const actual = genDiff(
-    getFixturePath('file1.json'),
-    getFixturePath('file2.json'),
-  ).trim();
+test.each([
+  ['json', 'stylish', 'expected_stylish.txt'],
+  ['yaml', 'stylish', 'expected_stylish.txt'],
+  ['json', 'plain', 'expected_plain.txt'],
+  ['yaml', 'plain', 'expected_plain.txt'],
+  ['json', 'json', 'expected_json.txt'],
+  ['yaml', 'json', 'expected_json.txt'],
+])('gendiff %s -> %s', (ext, format, expectedFile) => {
+  const filepath1 = getFixturePath(`file1.${ext}`);
+  const filepath2 = getFixturePath(`file2.${ext}`);
 
-  expect(actual).toEqual(readFixture('expected_stylish.txt'));
-});
+  const actual = format === 'stylish'
+    ? genDiff(filepath1, filepath2)
+    : genDiff(filepath1, filepath2, format);
 
-test('stylish nested yaml', () => {
-  const actual = genDiff(
-    getFixturePath('file1.yaml'),
-    getFixturePath('file2.yaml'),
-  ).trim();
-
-  expect(actual).toEqual(readFixture('expected_stylish.txt'));
-});
-
-test('plain nested json', () => {
-  const actual = genDiff(
-    getFixturePath('file1.json'),
-    getFixturePath('file2.json'),
-    'plain',
-  ).trim();
-
-  expect(actual).toEqual(readFixture('expected_plain.txt'));
-});
-
-test('plain nested yaml', () => {
-  const actual = genDiff(
-    getFixturePath('file1.yaml'),
-    getFixturePath('file2.yaml'),
-    'plain',
-  ).trim();
-
-  expect(actual).toEqual(readFixture('expected_plain.txt'));
-});
-
-test('json nested json', () => {
-  const actual = genDiff(
-    getFixturePath('file1.json'),
-    getFixturePath('file2.json'),
-    'json',
-  ).trim();
-
-  expect(actual).toEqual(readFixture('expected_json.txt'));
-});
-
-test('json nested yaml', () => {
-  const actual = genDiff(
-    getFixturePath('file1.yaml'),
-    getFixturePath('file2.yaml'),
-    'json',
-  ).trim();
-
-  expect(actual).toEqual(readFixture('expected_json.txt'));
+  expect(actual).toEqual(readFixture(expectedFile));
 });
